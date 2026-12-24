@@ -89,14 +89,18 @@ fun GraphScreen(insightsViewModel: InsightsViewModel) {
                 horizontalArrangement = Arrangement.Start,
                 modifier = Modifier.fillMaxWidth()
             ) {
+                /*
                 Text(
                     text = stringResource(R.string.Filter_By),
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Start,
                     modifier = Modifier.padding(top = 16.dp, start = 16.dp, bottom = 4.dp),
                 )
+
+                 */
             }
 
+            /*
             //Row with segmented button choices
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -130,6 +134,60 @@ fun GraphScreen(insightsViewModel: InsightsViewModel) {
                             onDatesGiven = { start, end -> insightsViewModel.setTimePeriod(convertMillisToDate(start), convertMillisToDate(end))},
                             onFinish = {selectedIndex.intValue = 3 }
                         )
+                }
+            }
+
+             */
+
+
+            OutlinedCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp)
+            ) {
+                Column(modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
+                    Text(
+                        text = stringResource(R.string.Pie_Chart_Label),
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp, start = 8.dp),
+                        textAlign = TextAlign.Start,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "Based on ISH classification",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 8.dp, bottom = 8.dp)
+                    )
+
+
+                    val modelProducer = remember { PieChartModelProducer() }
+
+                    Column() {
+                        LaunchedEffect(uiState.bpStages) {
+                            modelProducer.runTransaction {
+                                pieModel {
+                                    series(*uiState.bpStages.toTypedArray())
+                                }
+                            }
+                        }
+                        HypertensionStagesPieChart(modelProducer)
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(8.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        StageMarker(contentColour = colorResource(R.color.Hypertension_Normal_Stage_Colour), backgroundColour = colorResource(R.color.Hypertension_Normal_Stage_Background), stageName = stringResource(R.string.Normal))
+                        Spacer(Modifier.padding(4.dp))
+                        StageMarker(contentColour = colorResource(R.color.Hypertension_High_Normal_Stage_Colour), backgroundColour = colorResource(R.color.Hypertension_High_Normal_Stage_Background), stringResource(R.string.High_normal))
+                        Spacer(Modifier.padding(4.dp))
+                        StageMarker(contentColour = colorResource(R.color.Hypertension_Grade1_Colour), backgroundColour = colorResource(R.color.Hypertension_Grade1_Background), stageName = stringResource(R.string.Grade1))
+                        Spacer(Modifier.padding(4.dp))
+                        StageMarker(contentColour = colorResource(R.color.Hypertension_Grade2_Colour), backgroundColour = colorResource(R.color.Hypertension_Grade2_Background), stageName = stringResource(R.string.Grade2))
+                    }
                 }
             }
 
@@ -185,65 +243,6 @@ fun GraphScreen(insightsViewModel: InsightsViewModel) {
                 )
             }
 
-            Text(
-                text = stringResource(R.string.Pie_Chart_Label),
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, start = 8.dp),
-                textAlign = TextAlign.Start,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
-            )
-
-            OutlinedCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(8.dp)
-            ) {
-                Column(modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
-                        Text(
-                            text = "Based on ISH classification",
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(start = 8.dp, bottom = 8.dp)
-                        )
-
-
-                    val modelProducer = remember { PieChartModelProducer() }
-
-                    Column() {
-                        LaunchedEffect(uiState.bpStages) {
-                            modelProducer.runTransaction {
-                                pieModel {
-                                    series(*uiState.bpStages.toTypedArray())
-                                }
-                            }
-                        }
-                        HypertensionStagesPieChart(modelProducer)
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(8.dp),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        StageMarker(contentColour = colorResource(R.color.Hypertension_Normal_Stage_Colour), backgroundColour = colorResource(R.color.Hypertension_Normal_Stage_Background), stageName = stringResource(R.string.Normal))
-                        Spacer(Modifier.padding(4.dp))
-                        StageMarker(contentColour = colorResource(R.color.Hypertension_High_Normal_Stage_Colour), backgroundColour = colorResource(R.color.Hypertension_High_Normal_Stage_Background), stringResource(R.string.High_normal))
-                        Spacer(Modifier.padding(4.dp))
-                        StageMarker(contentColour = colorResource(R.color.Hypertension_Grade1_Colour), backgroundColour = colorResource(R.color.Hypertension_Grade1_Background), stageName = stringResource(R.string.Grade1))
-                        Spacer(Modifier.padding(4.dp))
-                        StageMarker(contentColour = colorResource(R.color.Hypertension_Grade2_Colour), backgroundColour = colorResource(R.color.Hypertension_Grade2_Background), stageName = stringResource(R.string.Grade2))
-                    }
-                }
-            }
-
-            Text(
-                text = "BP Ranges",
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, start = 8.dp),
-                textAlign = TextAlign.Start,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
-            )
 
             OutlinedCard(modifier = Modifier.fillMaxWidth().padding(8.dp)) {
                 Column(Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
@@ -351,6 +350,11 @@ fun Info(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.Start
         ) {
+            Icon(
+                painter = painterResource(R.drawable.heart_3_),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.secondary
+            )
             Row {
                 Text(
                     text = title,
@@ -358,11 +362,6 @@ fun Info(
                     style = MaterialTheme.typography.titleMedium
                 )
                 Spacer(modifier = modifier.weight(1f))
-                Icon(
-                    painter = painterResource(R.drawable.heart_3_),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.secondary
-                )
             }
 
             Row {
