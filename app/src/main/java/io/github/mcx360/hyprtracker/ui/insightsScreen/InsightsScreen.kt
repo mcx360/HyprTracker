@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AreaChart
@@ -138,10 +139,12 @@ fun GraphScreen(insightsViewModel: InsightsViewModel) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Key metrics",
+                    text = "Health Metrics",
                     textAlign = TextAlign.Start,
-                    fontWeight = FontWeight.Bold
-                )
+                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.titleLarge,
+
+                    )
                 Spacer(modifier = Modifier.weight(1f))
                 TextButton(onClick = {}) {
                     Text(
@@ -182,48 +185,40 @@ fun GraphScreen(insightsViewModel: InsightsViewModel) {
                 )
             }
 
+            Text(
+                text = stringResource(R.string.Pie_Chart_Label),
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, start = 8.dp),
+                textAlign = TextAlign.Start,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+
             OutlinedCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(8.dp)
             ) {
                 Column(modifier = Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        Row(modifier = Modifier.fillMaxWidth()) {
-                            Text(
-                                text = stringResource(R.string.Pie_Chart_Label),
-                                modifier = Modifier.padding(top = 8.dp, start = 8.dp),
-                                textAlign = TextAlign.Start,
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Spacer(modifier = Modifier.weight(1f))
-
-                            Icon(
-                                imageVector = Icons.Filled.AreaChart,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.secondary,
-                                modifier = Modifier.align(Alignment.CenterVertically).padding(end = 8.dp)
-                            )
-                        }
                         Text(
                             text = "Based on ISH classification",
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(start = 8.dp, bottom = 8.dp)
                         )
-                    }
+
 
                     val modelProducer = remember { PieChartModelProducer() }
-                    LaunchedEffect(uiState.bpStages) {
-                        modelProducer.runTransaction {
-                            pieModel {
-                                series(*uiState.bpStages.toTypedArray())
+
+                    Column() {
+                        LaunchedEffect(uiState.bpStages) {
+                            modelProducer.runTransaction {
+                                pieModel {
+                                    series(*uiState.bpStages.toTypedArray())
+                                }
                             }
                         }
+                        HypertensionStagesPieChart(modelProducer)
                     }
-                    HypertensionStagesPieChart(modelProducer)
-
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -298,7 +293,7 @@ fun StageMarker(
     backgroundColour: Color,
     stageName: String
 ){
-    Box(Modifier.background(backgroundColour).padding(4.dp)) {
+    Box(Modifier.background(backgroundColour, shape = RoundedCornerShape(8.dp)).padding(4.dp)) {
         Row {
             Dot(contentColour)
             Spacer(Modifier.padding(start = 4.dp))
