@@ -234,8 +234,19 @@ fun GraphScreen(insightsViewModel: InsightsViewModel) {
                         Spacer(Modifier.padding(4.dp))
                         StageMarker(contentColour = colorResource(R.color.Hypertension_Grade2_Colour), backgroundColour = colorResource(R.color.Hypertension_Grade2_Background), stageName = stringResource(R.string.Grade2))
                     }
-                    HorizontalDivider(modifier = Modifier.padding(8.dp), thickness = 2.dp )
+                }
+            }
 
+            Text(
+                text = "BP Ranges",
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, start = 8.dp),
+                textAlign = TextAlign.Start,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+
+            OutlinedCard(modifier = Modifier.fillMaxWidth().padding(8.dp)) {
+                Column(Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
                     Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp)) {
                         Text(
                             text = "Systolic Range:",
@@ -243,7 +254,7 @@ fun GraphScreen(insightsViewModel: InsightsViewModel) {
                             textAlign = TextAlign.Start,
                         )
                         Text(
-                            text = uiState.systolicMin+"–"+uiState.systolicMax,
+                            text = uiState.systolicMin + "–" + uiState.systolicMax,
                             textAlign = TextAlign.End,
                             modifier = Modifier.fillMaxWidth().padding(end = 8.dp),
                             fontWeight = FontWeight.Bold,
@@ -256,7 +267,7 @@ fun GraphScreen(insightsViewModel: InsightsViewModel) {
                             textAlign = TextAlign.Start,
                         )
                         Text(
-                            text = uiState.diastolicMin+"–"+uiState.diastolicMax,
+                            text = uiState.diastolicMin + "–" + uiState.diastolicMax,
                             textAlign = TextAlign.End,
                             modifier = Modifier.fillMaxWidth().padding(end = 8.dp),
                             fontWeight = FontWeight.Bold,
@@ -269,7 +280,7 @@ fun GraphScreen(insightsViewModel: InsightsViewModel) {
                             textAlign = TextAlign.Start,
                         )
                         Text(
-                            text = uiState.pulseMin+"–"+uiState.pulseMax,
+                            text = uiState.pulseMin + "–" + uiState.pulseMax,
                             textAlign = TextAlign.End,
                             modifier = Modifier.fillMaxWidth().padding(end = 8.dp),
                             fontWeight = FontWeight.Bold,
