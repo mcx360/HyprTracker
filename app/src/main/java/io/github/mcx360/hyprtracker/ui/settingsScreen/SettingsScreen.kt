@@ -7,6 +7,26 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.Brightness6
+import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.ImportExport
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Medication
+import androidx.compose.material.icons.filled.MonitorHeart
+import androidx.compose.material.icons.filled.TableChart
+import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.outlined.Backup
+import androidx.compose.material.icons.outlined.Brightness6
+import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.ImportExport
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Medication
+import androidx.compose.material.icons.outlined.MonitorHeart
+import androidx.compose.material.icons.outlined.TableChart
+import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -71,6 +91,7 @@ fun Settings(
                     ThemeMode.DARK -> "Dark"
                     ThemeMode.SYSTEM -> "System Default"
                 },
+                icon = Icons.Outlined.Brightness6,
                 onClick = { showThemeDialog.value = true }
             )
             when{
@@ -90,7 +111,7 @@ fun Settings(
                 )
             }
             Spacer(modifier = Modifier.padding(vertical = 8.dp))
-            Option(title = "Language", subtitle = "English (UK)") {
+            Option(title = "Language", subtitle = "English (UK)",icon = Icons.Outlined.Translate,) {
                 showLanguageDialog.value = true
             }
             when{
@@ -104,7 +125,8 @@ fun Settings(
             Spacer(modifier = Modifier.padding(vertical = 8.dp))
             Option(
                 title = "Classification table",
-                subtitle = "International society of hypertension"
+                subtitle = "International society of hypertension",
+                icon = Icons.Outlined.TableChart,
             ) { showClassificationTableDialog.value = true }
             when{
                 showClassificationTableDialog.value -> Picker(
@@ -120,7 +142,8 @@ fun Settings(
             Title(title = "Data")
             Option(
                 title = "Delete BP data",
-                subtitle = "Permanently delete all bp data"
+                subtitle = "Permanently delete all bp data",
+                icon = Icons.Outlined.MonitorHeart,
             ) { showDeleteBPDataDialog.value = true }
             when{
                 showDeleteBPDataDialog.value -> {
@@ -136,7 +159,8 @@ fun Settings(
             Spacer(modifier = Modifier.padding(vertical = 8.dp))
             Option(
                 title = "Delete medications?",
-                subtitle = "Permanently delete all medication data"
+                subtitle = "Permanently delete all medication data",
+                icon = Icons.Outlined.Medication,
             ) { showDeleteMedicationDialog.value = true }
             when{
                 showDeleteMedicationDialog.value -> {
@@ -155,12 +179,14 @@ fun Settings(
             Title("Backup & restore")
             Option(
                 title = "Database export",
-                subtitle = "Export all your logs in csv format"
+                subtitle = "Export all your logs in csv format",
+                icon = Icons.Outlined.Backup,
             ) { exporter.launch("logs.csv") }
             Spacer(modifier = Modifier.padding(vertical = 8.dp))
             Option(
                 title = "Database Import",
-                subtitle = "Import a csv file containing your logs"
+                subtitle = "Import a csv file containing your logs",
+                icon = Icons.Outlined.ImportExport,
             ) { importer.launch("text/*") }
             when{
                 showWarning.value -> ImportLogsDataDialog(onDismissRequest = {
@@ -176,7 +202,7 @@ fun Settings(
 
             //About section
             Title("About")
-            Option(title = "About", subtitle = "Version 0.5.0") { showAboutDialog.value = true }
+            Option(title = "About", subtitle = "Version 0.5.0", icon = Icons.Outlined.Info) { showAboutDialog.value = true }
             when{showAboutDialog.value -> AboutDialog(onDismissRequest = {
                 showAboutDialog.value = false
             })
@@ -184,7 +210,8 @@ fun Settings(
             Spacer(modifier = Modifier.padding(vertical = 8.dp))
             Option(
                 title = "Report Bug",
-                subtitle = "Report bugs found while using HyprTracker"
+                subtitle = "Report bugs found while using HyprTracker",
+                icon = Icons.Outlined.BugReport,
             ) { showBugReportDialog.value = true }
             when{showBugReportDialog.value -> BugReportDialog(onDismissRequest = {
                 showBugReportDialog.value = false
