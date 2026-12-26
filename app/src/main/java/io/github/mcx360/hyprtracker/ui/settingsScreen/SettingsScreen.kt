@@ -3,21 +3,10 @@ package io.github.mcx360.hyprtracker.ui.settingsScreen
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Backup
-import androidx.compose.material.icons.filled.Brightness6
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.ImportExport
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Medication
-import androidx.compose.material.icons.filled.MonitorHeart
-import androidx.compose.material.icons.filled.TableChart
-import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.Brightness6
 import androidx.compose.material.icons.outlined.BugReport
@@ -74,16 +63,16 @@ fun Settings(
         val uri = remember { mutableStateOf(Uri.EMPTY) }
         val importer = rememberLauncherForActivityResult(contract = ActivityResultContracts.GetContent()){ fileUri -> if (fileUri != null){ showWarning.value = true; uri.value = fileUri } }
         val result = hyprTrackerViewModel.uiState.collectAsState().value.readings.toString().toByteArray()
-        val exporter = rememberLauncherForActivityResult(contract = ActivityResultContracts.CreateDocument("text/csv"), onResult = {
-            uri -> if (uri != null) context.contentResolver.openOutputStream(uri)?.write(result)
-        })
+        val exporter = rememberLauncherForActivityResult(contract = ActivityResultContracts.CreateDocument("text/csv"), onResult = { uri -> if (uri != null) context.contentResolver.openOutputStream(uri)?.write(result) })
 
         Card(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            //Settings page TitleBar
             TitleBarWithBackButton(title = "Settings", onBackArrowClicked = { onDismissRequest() })
 
-            //General Settings
-            Spacer(modifier = Modifier.padding(vertical = 8.dp))
+            //General Settings Title
             Title(title = "General")
+
+            //Theme setting
             Option(
                 title = "Theme",
                 subtitle = when (currentTheme) {
@@ -110,8 +99,13 @@ fun Settings(
                     }
                 )
             }
-            Spacer(modifier = Modifier.padding(vertical = 8.dp))
-            Option(title = "Language", subtitle = "English (UK)",icon = Icons.Outlined.Translate,) {
+
+            //Language setting
+            Option(
+                title = "Language",
+                subtitle = "English (UK)",
+                icon = Icons.Outlined.Translate
+            ) {
                 showLanguageDialog.value = true
             }
             when{
@@ -122,7 +116,8 @@ fun Settings(
                     default = "English(UK)"
                 )
             }
-            Spacer(modifier = Modifier.padding(vertical = 8.dp))
+
+            //Classificatio table setting
             Option(
                 title = "Classification table",
                 subtitle = "International society of hypertension",
@@ -136,10 +131,11 @@ fun Settings(
                     default = "International society of hypertension"
                 )
             }
-            Spacer(modifier = Modifier.padding(vertical = 8.dp))
 
-            //Data Settings
+            //Data Settings title
             Title(title = "Data")
+
+            //Delete blood pressure data setting
             Option(
                 title = "Delete BP data",
                 subtitle = "Permanently delete all bp data",
@@ -156,9 +152,10 @@ fun Settings(
                     )
                 }
             }
-            Spacer(modifier = Modifier.padding(vertical = 8.dp))
+
+            //Delete medication data setting
             Option(
-                title = "Delete medications?",
+                title = "Delete medications",
                 subtitle = "Permanently delete all medication data",
                 icon = Icons.Outlined.Medication,
             ) { showDeleteMedicationDialog.value = true }
@@ -173,41 +170,44 @@ fun Settings(
                     )
                 }
             }
-            Spacer(modifier = Modifier.padding(vertical = 8.dp))
 
-            //Backup & restore settings
+            //Backup & restore settings title
             Title("Backup & restore")
+
+            //Database export setting
             Option(
                 title = "Database export",
                 subtitle = "Export all your logs in csv format",
                 icon = Icons.Outlined.Backup,
             ) { exporter.launch("logs.csv") }
-            Spacer(modifier = Modifier.padding(vertical = 8.dp))
+
+            //Database import setting
             Option(
                 title = "Database Import",
                 subtitle = "Import a csv file containing your logs",
                 icon = Icons.Outlined.ImportExport,
             ) { importer.launch("text/*") }
             when{
-                showWarning.value -> ImportLogsDataDialog(onDismissRequest = {
-                    showWarning.value = false
-                }) {
+                showWarning.value -> ImportLogsDataDialog(onDismissRequest = { showWarning.value = false }) {
                     scope.launch {
                         hyprTrackerViewModel.importLogs(context.contentResolver.openInputStream(uri.value))
                         showWarning.value = false
                     }
                 }
             }
-            Spacer(modifier = Modifier.padding(vertical = 8.dp))
 
             //About section
             Title("About")
-            Option(title = "About", subtitle = "Version 0.5.0", icon = Icons.Outlined.Info) { showAboutDialog.value = true }
-            when{showAboutDialog.value -> AboutDialog(onDismissRequest = {
-                showAboutDialog.value = false
-            })
+            Option(
+                title = "About",
+                subtitle = "Version 0.5.0",
+                icon = Icons.Outlined.Info
+            ) { showAboutDialog.value = true }
+            when{
+                showAboutDialog.value -> AboutDialog(onDismissRequest = { showAboutDialog.value = false })
             }
-            Spacer(modifier = Modifier.padding(vertical = 8.dp))
+
+            //Report bug
             Option(
                 title = "Report Bug",
                 subtitle = "Report bugs found while using HyprTracker",
@@ -217,7 +217,6 @@ fun Settings(
                 showBugReportDialog.value = false
             })
             }
-            Spacer(modifier = Modifier.padding(vertical = 8.dp))
 
             //Info section
             Icon(

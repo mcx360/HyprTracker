@@ -104,7 +104,7 @@ fun Title(title: String){
         text = title,
         style = MaterialTheme.typography.headlineMedium,
         color = MaterialTheme.colorScheme.secondary,
-        modifier = Modifier.padding(start = 16.dp)
+        modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 4.dp)
     )
 }
 
@@ -115,7 +115,7 @@ fun Option(
     icon: ImageVector,
     onClick: () -> Unit,
 ){
-    Row(modifier = Modifier.padding(start = 16.dp).fillMaxWidth() .clickable(onClick = { onClick() }), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp).fillMaxWidth() .clickable(onClick = { onClick() }), verticalAlignment = Alignment.CenterVertically) {
         Column() {
             Icon(icon, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
