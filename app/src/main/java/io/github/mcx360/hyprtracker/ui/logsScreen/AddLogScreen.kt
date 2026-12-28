@@ -12,6 +12,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.outlined.AccessTime
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.CalendarToday
+import androidx.compose.material.icons.outlined.EditCalendar
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -85,9 +90,9 @@ fun LogBPResult(
                     Column(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(8.dp)) {
                         Row(modifier = Modifier.fillMaxWidth()) {
                             Icon(
-                                painter = painterResource(R.drawable.ic_date),
+                                imageVector = Icons.Outlined.CalendarToday,
                                 null,
-                                tint = MaterialTheme.colorScheme.secondary,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(end = 8.dp)
                             )
                             Text("Date")
@@ -104,9 +109,9 @@ fun LogBPResult(
                     Column(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(8.dp)) {
                         Row(modifier = Modifier.fillMaxWidth()) {
                             Icon(
-                                painter = painterResource(R.drawable.ic_analogue_clock),
+                                imageVector = Icons.Outlined.AccessTime,
                                 null,
-                                tint = MaterialTheme.colorScheme.secondary,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(end = 8.dp)
                             )
                             Text("Time")
@@ -124,14 +129,15 @@ fun LogBPResult(
                     Column(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(8.dp)) {
                         Row(modifier = Modifier.fillMaxWidth()) {
                             Icon(
-                                painter = painterResource(R.drawable.ic_notes),
+                                imageVector = Icons.Outlined.EditNote,
                                 null,
-                                tint = MaterialTheme.colorScheme.secondary,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(end = 8.dp)
 
                             )
-                            Spacer(modifier = Modifier.padding(start = 4.dp))
-                            Text("Add note (optional)")
+                            Text("Add note")
+                            Spacer(modifier = Modifier.weight(1f))
+                            Text("(optional)")
                         }
 
                     }
