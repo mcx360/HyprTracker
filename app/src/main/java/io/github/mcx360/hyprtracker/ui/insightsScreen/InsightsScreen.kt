@@ -16,23 +16,15 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AreaChart
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -62,16 +54,10 @@ import com.patrykandpatrick.vico.compose.pie.rememberPieChart
 import io.github.mcx360.hyprtracker.ui.utils.EmptyScreen
 import io.github.mcx360.hyprtracker.R
 import io.github.mcx360.hyprtracker.ui.utils.Dot
-import io.github.mcx360.hyprtracker.ui.utils.RangePickerDialog
-import io.github.mcx360.hyprtracker.ui.utils.convertMillisToDate
-import java.time.LocalDate
 
-
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GraphScreen(insightsViewModel: InsightsViewModel) {
     val uiState by insightsViewModel.uiState.collectAsState()
-    val selectedIndex = remember { mutableIntStateOf(2) }
 
     insightsViewModel.checkRecordsAreAvailable()
 
@@ -85,60 +71,6 @@ fun GraphScreen(insightsViewModel: InsightsViewModel) {
             verticalArrangement = Arrangement.Top,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Row(
-                horizontalArrangement = Arrangement.Start,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                /*
-                Text(
-                    text = stringResource(R.string.Filter_By),
-                    style = MaterialTheme.typography.bodyLarge,
-                    textAlign = TextAlign.Start,
-                    modifier = Modifier.padding(top = 16.dp, start = 16.dp, bottom = 4.dp),
-                )
-
-                 */
-            }
-
-            /*
-            //Row with segmented button choices
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                val options = listOf(stringResource(R.string.Week), stringResource(R.string.Month), stringResource(R.string.All),stringResource(R.string.Custom))
-                val showCustomDateRangePicker = remember { mutableStateOf(false) }
-
-                SingleChoiceSegmentedButtonRow {
-                    options.forEachIndexed { index, label ->
-                        SegmentedButton(
-                            shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
-                            onClick = { if (index == 3) showCustomDateRangePicker.value = true else selectedIndex.intValue = index  },
-                            selected = index == selectedIndex.intValue,
-                            label = { Text(text = label) }
-                        )
-                    }
-                }
-
-                when(selectedIndex.intValue){
-                    0 -> insightsViewModel.setTimePeriod(LocalDate.now().minusWeeks(1).toString(), LocalDate.now().toString())
-                    1 -> insightsViewModel.setTimePeriod(LocalDate.now().minusMonths(1).toString(), LocalDate.now().toString())
-                    2 -> insightsViewModel.setTimePeriod(null, null)
-                }
-
-                when{
-                    showCustomDateRangePicker.value ->
-                        RangePickerDialog(
-                            onDismissRequest = {showCustomDateRangePicker.value = false},
-                            onDatesGiven = { start, end -> insightsViewModel.setTimePeriod(convertMillisToDate(start), convertMillisToDate(end))},
-                            onFinish = {selectedIndex.intValue = 3 }
-                        )
-                }
-            }
-
-             */
-
 
             OutlinedCard(
                 modifier = Modifier

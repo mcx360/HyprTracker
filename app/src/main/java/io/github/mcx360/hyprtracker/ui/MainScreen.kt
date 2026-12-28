@@ -7,12 +7,10 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -36,8 +34,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -54,6 +50,8 @@ import io.github.mcx360.hyprtracker.ui.medicineScreen.MedicineScreen
 import io.github.mcx360.hyprtracker.ui.medicineScreen.MedicineViewModel
 import io.github.mcx360.hyprtracker.ui.settingsScreen.Settings
 import io.github.mcx360.hyprtracker.ui.theme.ThemeViewModel
+import io.github.mcx360.hyprtracker.ui.utils.RangePickerDialog
+import io.github.mcx360.hyprtracker.ui.utils.convertMillisToDate
 import io.github.mcx360.hyprtracker.ui.utils.formatToDayMonthYear
 
 enum class Destinations(@StringRes val title: Int) {
@@ -81,6 +79,8 @@ fun HyprTrackerApp(
     val scope = rememberCoroutineScope()
     val title = currentRoute ?: Destinations.Logs.name
     val openAddMedicationScreen = remember { mutableStateOf(false) }
+    val showCustomDateRangePicker = remember { mutableStateOf(false) }
+
 
 
     Scaffold(
@@ -102,9 +102,9 @@ fun HyprTrackerApp(
                     } },
                 actions = {
                     if (title == Destinations.Logs.name && logsState.value.readings.isNotEmpty()) {
-                        IconButton(onClick = {}) { Icon(painter = painterResource(R.drawable.outline_filter_list_24), null) }
+                        IconButton(onClick = {showCustomDateRangePicker.value = true}) { Icon(painter = painterResource(R.drawable.outline_filter_list_24), null) }
                     } else if (title == Destinations.Insights.name && insightsState.value.hasRecords){
-                        IconButton(onClick = {}) { Icon(painter = painterResource(R.drawable.outline_filter_list_24), null) }
+                        IconButton(onClick = {showCustomDateRangePicker.value = true}) { Icon(painter = painterResource(R.drawable.outline_filter_list_24), null) }
                     }
                     IconButton(onClick = { openMenu.value = !openMenu.value }) { Icon(Icons.Filled.MoreVert, null) }
                     when {
@@ -130,6 +130,14 @@ fun HyprTrackerApp(
                     medicineViewModel = medicineViewModel,
                     themeViewModel = themeViewModel
                 )
+            }
+            when{
+                showCustomDateRangePicker.value ->
+                    RangePickerDialog(
+                        onDismissRequest = {showCustomDateRangePicker.value = false},
+                        onDatesGiven = { start, end -> insightsViewModel.setTimePeriod(convertMillisToDate(start), convertMillisToDate(end))},
+                        onFinish = {}
+                    )
             }
         },
         bottomBar = {
