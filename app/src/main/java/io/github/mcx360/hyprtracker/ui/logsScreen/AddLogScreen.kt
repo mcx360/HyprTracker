@@ -74,6 +74,7 @@ fun LogBPResult(
     val showTimePicker = remember { mutableStateOf(false) }
     val currentTime = Calendar.getInstance()
     val timePickerState = rememberTimePickerState(initialHour = currentTime.get(Calendar.HOUR_OF_DAY), initialMinute = currentTime.get(Calendar.MINUTE), is24Hour = true)
+    val showAddNote = remember { mutableStateOf(false) }
 
     Dialog(onDismissRequest = {}) {
         Card() {
@@ -125,7 +126,7 @@ fun LogBPResult(
                 Spacer(modifier= Modifier.padding(1.dp))
 
 
-                Card(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).clickable(onClick = {}), shape = RoundedCornerShape(0,0,16,16)){
+                Card(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).clickable(onClick = {showAddNote.value = true}), shape = RoundedCornerShape(0,0,16,16)){
                     Column(modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(8.dp)) {
                         Row(modifier = Modifier.fillMaxWidth()) {
                             Icon(
@@ -142,19 +143,6 @@ fun LogBPResult(
 
                     }
                 }
-
-                /*
-            OutlinedTextField(
-                value = hyprTackerUiState.notes,
-                shape = RoundedCornerShape(16.dp),
-                onValueChange = { hyprTrackerViewModel.updateNotesValue(it) },
-                label = { Text(stringResource(R.string.Custom_Log_Note_TextField)) },
-                modifier = Modifier
-                    .fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                placeholder = { Text(text = stringResource(R.string.Note_placeholder)) }
-            )
-                 */
 
             Row(modifier = Modifier.padding(bottom = 8.dp)) {
                 //systolic value text field
@@ -291,6 +279,27 @@ fun LogBPResult(
                 }
             }
 
+            if(showAddNote.value){
+                Dialog(onDismissRequest = {}) {
+                    Card(modifier = Modifier.fillMaxWidth()) {
+                        Text("Add Note", modifier = Modifier.padding(start = 8.dp, top = 8.dp))
+                        OutlinedTextField(
+                            value = hyprTackerUiState.notes,
+                            shape = RoundedCornerShape(16.dp),
+                            onValueChange = { hyprTrackerViewModel.updateNotesValue(it) },
+                            label = { Text(stringResource(R.string.Custom_Log_Note_TextField)) },
+                            modifier = Modifier
+                                .fillMaxWidth().padding(start=8.dp, end=8.dp),
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                            placeholder = { Text(text = stringResource(R.string.Note_placeholder)) }
+                        )
+                        Button(onClick = {showAddNote.value = false}, modifier = Modifier.padding(bottom = 8.dp, start = 8.dp)) {
+                            Text("Ok")
+                        }
+                    }
+                }
+            }
+
             if (showDatePicker.value) {
                 DurationDatePicker(
                     onDateSelected = {
@@ -299,6 +308,8 @@ fun LogBPResult(
                     onDismiss = { showDatePicker.value = false }
                 )
             }
+
+
 
             if (showTimePicker.value) {
                 TimePickerDialog(
@@ -318,6 +329,8 @@ fun LogBPResult(
                     TimePicker(state = timePickerState)
                 }
             }
+
+
             }
         }
     }
