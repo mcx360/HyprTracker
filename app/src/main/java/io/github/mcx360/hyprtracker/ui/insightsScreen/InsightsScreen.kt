@@ -54,6 +54,7 @@ import com.patrykandpatrick.vico.compose.pie.rememberPieChart
 import io.github.mcx360.hyprtracker.ui.utils.EmptyScreen
 import io.github.mcx360.hyprtracker.R
 import io.github.mcx360.hyprtracker.ui.utils.Dot
+import java.time.LocalDate
 
 @Composable
 fun GraphScreen(insightsViewModel: InsightsViewModel) {
@@ -61,7 +62,13 @@ fun GraphScreen(insightsViewModel: InsightsViewModel) {
 
     insightsViewModel.checkRecordsAreAvailable()
 
-    if (uiState.hasRecords) {
+    if(uiState.hasRecords && uiState.systolicAverage == "0"){
+        EmptyScreen(
+            painter = painterResource(R.drawable.undraw_file_search_cbur),
+            heading = "No Results Available ",
+            subHeading = "No results were found for this time period try searching a different period"
+        )
+    } else if (uiState.hasRecords && uiState.systolicAverage !="" || uiState.systolicAverage != "0") {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -220,7 +227,7 @@ fun GraphScreen(insightsViewModel: InsightsViewModel) {
                 }
             }
         }
-    }else{
+    } else{
         EmptyScreen(
             painter = painterResource(R.drawable.undraw_key_insights),
             heading = stringResource(R.string.Empty_Graph_Screen_Title),

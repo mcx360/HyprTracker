@@ -98,20 +98,16 @@ fun MedicineScreen(medicineViewModel: MedicineViewModel, snackbarHostState: Snac
                                     horizontalAlignment = Alignment.Start,
                                     modifier = Modifier.weight(0.8f)
                                 ) {
-                                    //Medication name and icon
-                                    Row {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_medicine),
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.secondary
+                                    )
                                         Text(
                                             text = medication.name,
                                             fontWeight = FontWeight.Bold,
                                             style = MaterialTheme.typography.titleLarge,
                                         )
-                                        Icon(
-                                            painter = painterResource(R.drawable.ic_medicine),
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.secondary
-                                        )
-                                    }
-
                                     //Medication description
                                     Text(
                                         medication.description,
